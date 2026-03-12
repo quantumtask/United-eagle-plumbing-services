@@ -119,7 +119,7 @@ textarea {
   backdrop-filter: blur(18px);
   box-shadow: var(--shadow);
   position: relative;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .site-nav::before {
@@ -192,8 +192,10 @@ textarea {
   box-shadow: var(--shadow);
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transform: translateY(-8px);
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  z-index: 40;
 }
 
 .nav-menu a {
@@ -210,6 +212,7 @@ textarea {
 .nav-menu.is-open {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transform: translateY(0);
 }
 
