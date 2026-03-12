@@ -220,6 +220,8 @@ textarea {
   position: relative;
   flex: 0 0 auto;
   margin-left: 0;
+  display: flex;
+  align-items: center;
 }
 
 .nav-dropdown[open] {
@@ -239,20 +241,30 @@ textarea {
 .nav-toggle {
   display: inline-grid;
   place-items: center;
+  gap: 0.14rem;
   width: 3rem;
   height: 3rem;
   padding: 0.35rem;
-  border: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
-  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(14, 37, 58, 0.94), rgba(8, 24, 39, 0.92));
+  border-radius: 18px;
   cursor: pointer;
   flex-shrink: 0;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 20px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
   list-style: none;
 }
 
 .nav-toggle::-webkit-details-marker {
   display: none;
+}
+
+.nav-toggle:hover,
+.nav-toggle:focus-visible,
+.nav-dropdown[open] .nav-toggle {
+  border-color: rgba(242, 191, 31, 0.34);
+  background: linear-gradient(180deg, rgba(18, 47, 72, 0.98), rgba(10, 27, 43, 0.95));
+  transform: translateY(-1px);
 }
 
 .nav-toggle span:not(.sr-only) {
@@ -261,7 +273,7 @@ textarea {
   height: 0.34rem;
   background: var(--accent-strong);
   border-radius: 50%;
-  margin: 0.12rem auto;
+  margin: 0;
 }
 
 .site-contact {
@@ -1168,15 +1180,15 @@ textarea {
     grid-column: 2;
     grid-row: 1;
     justify-self: end;
-    align-self: start;
+    align-self: center;
     margin-left: auto;
   }
 
   .nav-toggle {
-    width: 2.3rem;
-    height: 2.3rem;
-    padding: 0.24rem;
-    border-radius: 14px;
+    width: 2.55rem;
+    height: 2.55rem;
+    padding: 0.28rem;
+    border-radius: 16px;
   }
 
   .nav-toggle span:not(.sr-only) {
@@ -1339,10 +1351,10 @@ textarea {
   }
 
   .nav-toggle {
-    width: 2.05rem;
-    height: 2.05rem;
-    padding: 0.18rem;
-    border-radius: 12px;
+    width: 2.2rem;
+    height: 2.2rem;
+    padding: 0.2rem;
+    border-radius: 14px;
   }
 
   .nav-toggle span:not(.sr-only) {
