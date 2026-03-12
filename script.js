@@ -1,6 +1,6 @@
 const body = document.body;
+const navDropdown = document.querySelector(".nav-dropdown");
 const navToggle = document.querySelector(".nav-toggle");
-const navMenu = document.querySelector(".nav-menu");
 const navLinks = document.querySelectorAll('.site-nav a[href^="#"], .site-footer a[href^="#"]');
 const revealItems = document.querySelectorAll(".reveal");
 const form = document.querySelector(".contact-form");
@@ -11,29 +11,24 @@ const serviceField = document.querySelector("#service");
 const messageField = document.querySelector("#message");
 
 const closeMenu = () => {
-  navMenu?.classList.remove("is-open");
+  navDropdown?.removeAttribute("open");
   navToggle?.setAttribute("aria-expanded", "false");
   navToggle?.setAttribute("aria-label", "Open menu");
   body.classList.remove("menu-open");
 };
 
 const setMenuState = (isOpen) => {
-  navMenu?.classList.toggle("is-open", isOpen);
   navToggle?.setAttribute("aria-expanded", String(isOpen));
   navToggle?.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-  body.classList.toggle("menu-open", isOpen);
+  body.classList.toggle("menu-open", isOpen && window.innerWidth <= 780);
 };
 
-if (navToggle && navMenu) {
-  navToggle.addEventListener("click", (event) => {
-    event.stopPropagation();
-    const isOpen = !navMenu.classList.contains("is-open");
-    setMenuState(isOpen);
+if (navDropdown && navToggle) {
+  navDropdown.addEventListener("toggle", () => {
+    setMenuState(navDropdown.open);
   });
 
-  navMenu.addEventListener("click", (event) => {
-    event.stopPropagation();
-  });
+  setMenuState(navDropdown.open);
 }
 
 navLinks.forEach((link) => {
@@ -58,9 +53,11 @@ document.addEventListener("keydown", (event) => {
 });
 
 window.addEventListener("resize", () => {
-  if (window.innerWidth > 780) {
-    closeMenu();
+  if (!navDropdown) {
+    return;
   }
+
+  setMenuState(navDropdown.open);
 });
 
 if ("IntersectionObserver" in window) {

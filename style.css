@@ -98,7 +98,7 @@ textarea {
   top: 0.9rem;
   left: 0;
   right: 0;
-  z-index: 30;
+  z-index: 120;
 }
 
 .site-header .container {
@@ -179,10 +179,10 @@ textarea {
 }
 
 .nav-menu {
-  position: absolute;
-  top: calc(100% + 0.75rem);
-  right: 0;
-  width: min(22rem, 100%);
+  position: fixed;
+  top: calc(var(--header-height) + 1rem);
+  right: max(1rem, calc((100vw - var(--container)) / 2 + 1rem));
+  width: min(22rem, calc(100vw - 2rem));
   display: grid;
   gap: 0.4rem;
   padding: 1rem;
@@ -209,11 +209,21 @@ textarea {
   color: var(--text);
 }
 
-.nav-menu.is-open {
+.nav-dropdown[open] .nav-menu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translateY(0);
+}
+
+.nav-dropdown {
+  position: relative;
+  flex: 0 0 auto;
+  margin-left: 0;
+}
+
+.nav-dropdown[open] {
+  z-index: 45;
 }
 
 .nav-phone {
@@ -238,6 +248,11 @@ textarea {
   cursor: pointer;
   flex-shrink: 0;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  list-style: none;
+}
+
+.nav-toggle::-webkit-details-marker {
+  display: none;
 }
 
 .nav-toggle span:not(.sr-only) {
@@ -1096,10 +1111,10 @@ textarea {
   }
 
   .nav-menu {
-    top: calc(100% + 0.45rem);
-    right: 0;
-    left: 0;
-    width: 100%;
+    top: calc(var(--header-height) + 0.75rem);
+    right: 0.8rem;
+    left: auto;
+    width: min(24rem, calc(100vw - 1.6rem));
     padding: 0.8rem;
     border-radius: 16px;
     max-height: calc(100svh - var(--header-height) - 2rem);
@@ -1149,16 +1164,19 @@ textarea {
     height: 2.35rem;
   }
 
-  .nav-toggle {
+  .nav-dropdown {
     grid-column: 2;
     grid-row: 1;
+    justify-self: end;
+    align-self: start;
+    margin-left: auto;
+  }
+
+  .nav-toggle {
     width: 2.3rem;
     height: 2.3rem;
     padding: 0.24rem;
     border-radius: 14px;
-    justify-self: end;
-    align-self: start;
-    margin-left: auto;
   }
 
   .nav-toggle span:not(.sr-only) {
@@ -1312,21 +1330,31 @@ textarea {
     display: none;
   }
 
-  .nav-toggle {
+  .nav-dropdown {
     grid-column: 3;
     grid-row: 1;
-    width: 2.05rem;
-    height: 2.05rem;
-    padding: 0.18rem;
-    border-radius: 12px;
     justify-self: end;
     align-self: center;
     margin-left: auto;
   }
 
+  .nav-toggle {
+    width: 2.05rem;
+    height: 2.05rem;
+    padding: 0.18rem;
+    border-radius: 12px;
+  }
+
   .nav-toggle span:not(.sr-only) {
     width: 0.18rem;
     height: 0.18rem;
+  }
+
+  .nav-menu {
+    top: calc(var(--header-height) + 0.55rem);
+    right: 0.625rem;
+    left: 0.625rem;
+    width: auto;
   }
 
   .hero-section {
