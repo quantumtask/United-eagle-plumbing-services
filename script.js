@@ -1,5 +1,4 @@
 const body = document.body;
-const siteNav = document.querySelector(".site-nav");
 const navToggle = document.querySelector(".nav-toggle");
 const navMenu = document.querySelector(".nav-menu");
 const navLinks = document.querySelectorAll('.site-nav a[href^="#"], .site-footer a[href^="#"]');
@@ -50,18 +49,6 @@ navLinks.forEach((link) => {
     target.scrollIntoView({ behavior: "smooth", block: "start" });
     closeMenu();
   });
-});
-
-document.addEventListener("click", (event) => {
-  if (!navMenu || !navToggle || !siteNav || !navMenu.classList.contains("is-open")) {
-    return;
-  }
-
-  const clickedInsideNav = event.target instanceof Node && siteNav.contains(event.target);
-
-  if (!clickedInsideNav) {
-    closeMenu();
-  }
 });
 
 document.addEventListener("keydown", (event) => {
