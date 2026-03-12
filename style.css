@@ -1051,9 +1051,9 @@ textarea {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    column-gap: 0.55rem;
-    row-gap: 0.4rem;
-    padding: 0.62rem 0.68rem;
+    column-gap: 0.65rem;
+    row-gap: 0.45rem;
+    padding: 0.74rem 0.8rem;
   }
 
   .site-contact {
@@ -1129,6 +1129,7 @@ textarea {
     grid-row: 1;
     max-width: 100%;
     gap: 0.48rem;
+    margin-right: 0;
   }
 
   .brand-copy strong {
@@ -1148,11 +1149,13 @@ textarea {
   .nav-toggle {
     grid-column: 2;
     grid-row: 1;
-    width: 2.15rem;
-    height: 2.15rem;
-    padding: 0.2rem;
+    width: 2.3rem;
+    height: 2.3rem;
+    padding: 0.24rem;
     border-radius: 14px;
     justify-self: end;
+    align-self: start;
+    margin-left: auto;
   }
 
   .nav-toggle span:not(.sr-only) {
@@ -1253,9 +1256,9 @@ textarea {
 
   .site-nav {
     grid-template-columns: minmax(0, 1fr) auto auto;
-    column-gap: 0.4rem;
+    column-gap: 0.48rem;
     row-gap: 0;
-    padding: 0.48rem 0.52rem;
+    padding: 0.6rem 0.64rem;
   }
 
   .site-contact {
@@ -1273,7 +1276,7 @@ textarea {
   }
 
   .contact-chip {
-    padding: 0.34rem 0.46rem;
+    padding: 0.38rem 0.5rem;
     font-size: 0.67rem;
     min-width: 0;
   }
@@ -1309,10 +1312,13 @@ textarea {
   .nav-toggle {
     grid-column: 3;
     grid-row: 1;
-    width: 1.9rem;
-    height: 1.9rem;
-    padding: 0.16rem;
+    width: 2.05rem;
+    height: 2.05rem;
+    padding: 0.18rem;
     border-radius: 12px;
+    justify-self: end;
+    align-self: center;
+    margin-left: auto;
   }
 
   .nav-toggle span:not(.sr-only) {
