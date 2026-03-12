@@ -110,9 +110,10 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.78rem 0.92rem;
-  background: rgba(7, 17, 27, 0.92);
+  gap: 0.85rem;
+  padding: 0.72rem 0.85rem;
+  background:
+    linear-gradient(180deg, rgba(13, 27, 42, 0.96), rgba(7, 17, 27, 0.92));
   border: 1px solid var(--line);
   border-radius: 26px;
   backdrop-filter: blur(18px);
@@ -136,6 +137,7 @@ textarea {
   gap: 0.72rem;
   min-width: 0;
   flex: 0 1 auto;
+  margin-right: auto;
 }
 
 .brand-mark {
@@ -179,7 +181,7 @@ textarea {
 .nav-menu {
   position: absolute;
   top: calc(100% + 0.75rem);
-  left: 0;
+  right: 0;
   width: min(22rem, 100%);
   display: grid;
   gap: 0.4rem;
@@ -228,10 +230,11 @@ textarea {
   height: 3rem;
   padding: 0.35rem;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.05);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
   border-radius: 50%;
   cursor: pointer;
   flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .nav-toggle span:not(.sr-only) {
@@ -250,6 +253,7 @@ textarea {
   justify-content: flex-end;
   gap: 0.5rem;
   flex-wrap: wrap;
+  min-width: 0;
 }
 
 .contact-chip {
@@ -1054,6 +1058,7 @@ textarea {
 
   .site-contact {
     grid-column: 1 / -1;
+    grid-row: 2;
     width: 100%;
     display: flex;
     align-items: center;
@@ -1120,6 +1125,8 @@ textarea {
   }
 
   .brand {
+    grid-column: 1;
+    grid-row: 1;
     max-width: 100%;
     gap: 0.48rem;
   }
@@ -1139,10 +1146,13 @@ textarea {
   }
 
   .nav-toggle {
+    grid-column: 2;
+    grid-row: 1;
     width: 2.15rem;
     height: 2.15rem;
     padding: 0.2rem;
     border-radius: 14px;
+    justify-self: end;
   }
 
   .nav-toggle span:not(.sr-only) {
@@ -1242,14 +1252,15 @@ textarea {
   }
 
   .site-nav {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
     column-gap: 0.4rem;
     row-gap: 0;
     padding: 0.48rem 0.52rem;
   }
 
   .site-contact {
-    grid-column: 3;
+    grid-column: 2;
+    grid-row: 1;
     width: auto;
     justify-content: flex-end;
     gap: 0;
@@ -1276,6 +1287,8 @@ textarea {
   }
 
   .brand {
+    grid-column: 1;
+    grid-row: 1;
     max-width: 100%;
     gap: 0.34rem;
   }
@@ -1294,6 +1307,8 @@ textarea {
   }
 
   .nav-toggle {
+    grid-column: 3;
+    grid-row: 1;
     width: 1.9rem;
     height: 1.9rem;
     padding: 0.16rem;
