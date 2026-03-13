@@ -1,14 +1,17 @@
 const body = document.body;
 const navDropdown = document.querySelector(".nav-dropdown");
 const navToggle = document.querySelector(".nav-toggle");
-const navLinks = document.querySelectorAll('.site-nav a[href^="#"], .site-footer a[href^="#"]');
-const revealItems = document.querySelectorAll(".reveal");
+const navLinks = document.querySelectorAll('.site-nav a[href^="#"], .site-footer a[href^="#"], .mobile-quickbar a[href^="#"]');
+const revealSections = Array.from(document.querySelectorAll("main > section"));
 const form = document.querySelector(".contact-form");
 const feedback = document.querySelector(".form-feedback");
 const nameField = document.querySelector("#name");
 const phoneField = document.querySelector("#phone");
 const serviceField = document.querySelector("#service");
 const messageField = document.querySelector("#message");
+const sectionRevealItems = new Map(
+  revealSections.map((section) => [section, Array.from(section.querySelectorAll(".reveal"))])
+);
 
 const closeMenu = () => {
   navDropdown?.removeAttribute("open");
@@ -60,22 +63,44 @@ window.addEventListener("resize", () => {
   setMenuState(navDropdown.open);
 });
 
+const showSection = (section, staggerChildren = true) => {
+  if (!section || section.classList.contains("is-visible")) {
+    return;
+  }
+
+  section.classList.add("is-visible");
+
+  const items = sectionRevealItems.get(section) || [];
+  items.forEach((item, index) => {
+    item.style.transitionDelay = `${staggerChildren ? Math.min(index * 80, 360) : 0}ms`;
+    item.classList.add("is-visible");
+  });
+};
+
 if ("IntersectionObserver" in window) {
+  revealSections.forEach((section) => section.classList.add("section-reveal"));
+
+  const [firstSection, ...remainingSections] = revealSections;
+  showSection(firstSection, false);
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
+          showSection(entry.target, true);
           observer.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.18, rootMargin: "0px 0px -40px 0px" }
+    { threshold: 0.22, rootMargin: "0px 0px -10% 0px" }
   );
 
-  revealItems.forEach((item) => observer.observe(item));
+  remainingSections.forEach((section) => observer.observe(section));
 } else {
-  revealItems.forEach((item) => item.classList.add("is-visible"));
+  revealSections.forEach((section) => {
+    section.classList.add("section-reveal");
+    showSection(section, false);
+  });
 }
 
 if (form && feedback) {
